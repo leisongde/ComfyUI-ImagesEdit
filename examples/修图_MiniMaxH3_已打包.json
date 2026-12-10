@@ -1,0 +1,127 @@
+{
+  "id": "images-edit-minimax-h3-packaged",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ImagesEditConsole",
+      "pos": [
+        2877.85571012572,
+        297.3690802480464
+      ],
+      "size": [
+        300,
+        145
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "workflows.workflow_0",
+          "shape": 7,
+          "type": "IMAGES_EDIT_WORKFLOW",
+          "link": 1
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "ImagesEditConsole"
+      },
+      "widgets_values": [
+        null
+      ],
+      "widgets_values_named": {
+        "打开图像工作台": null
+      }
+    },
+    {
+      "id": 2,
+      "type": "ImagesEditMiniMaxH3Workflow",
+      "pos": [
+        2350,
+        300
+      ],
+      "size": [
+        420,
+        335
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "工作流",
+          "type": "IMAGES_EDIT_WORKFLOW",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImagesEditMiniMaxH3Workflow"
+      },
+      "widgets_values": [
+        "minimax_image\\minimax_h3_image_pruned_w4a8.safetensors",
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax_image\\minimax_h3_image_vae_fp16.safetensors",
+        "minimax\\Motion_Repair_V2.safetensors",
+        1.0,
+        6,
+        1.0,
+        1.0,
+        true,
+        "不使用 LoRA",
+        1.0,
+        "qwen3.5_9b_w4a8_gptq.safetensors"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_image\\minimax_h3_image_pruned_w4a8.safetensors",
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "vae_name": "minimax_image\\minimax_h3_image_vae_fp16.safetensors",
+        "lora_name": "minimax\\Motion_Repair_V2.safetensors",
+        "lora_strength": 1.0,
+        "steps": 6,
+        "cfg": 1.0,
+        "denoise": 1.0,
+        "enable_pe": true,
+        "lora_2_name": "不使用 LoRA",
+        "lora_2_strength": 1.0,
+        "pe_clip_name": "qwen3.5_9b_w4a8_gptq.safetensors"
+      },
+      "color": "#3b3154",
+      "bgcolor": "#29233d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      1,
+      0,
+      "IMAGES_EDIT_WORKFLOW"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.32770270972573284,
+      "offset": [
+        396.59903703148944,
+        277.0812741737043
+      ]
+    },
+    "frontendVersion": "1.59.6",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}

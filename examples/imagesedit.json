@@ -1,22 +1,22 @@
 {
-  "id": "images-edit-minimax-h3-packaged",
+  "id": "301f5a98-7288-4c67-8706-9b264716069c",
   "revision": 0,
-  "last_node_id": 2,
-  "last_link_id": 1,
+  "last_node_id": 3,
+  "last_link_id": 2,
   "nodes": [
     {
       "id": 1,
       "type": "ImagesEditConsole",
       "pos": [
-        2877.85571012572,
-        297.3690802480464
+        3060.4846923284613,
+        412.7573917306873
       ],
       "size": [
         300,
         145
       ],
       "flags": {},
-      "order": 0,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
@@ -24,6 +24,18 @@
           "shape": 7,
           "type": "IMAGES_EDIT_WORKFLOW",
           "link": 1
+        },
+        {
+          "name": "workflows.workflow_1",
+          "shape": 7,
+          "type": "IMAGES_EDIT_WORKFLOW",
+          "link": 2
+        },
+        {
+          "name": "workflows.workflow_2",
+          "shape": 7,
+          "type": "IMAGES_EDIT_WORKFLOW",
+          "link": null
         }
       ],
       "outputs": [],
@@ -41,8 +53,8 @@
       "id": 2,
       "type": "ImagesEditMiniMaxH3Workflow",
       "pos": [
-        2350,
-        300
+        2276.9484071189036,
+        182.95142504278866
       ],
       "size": [
         420,
@@ -69,13 +81,13 @@
         "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
         "minimax_image\\minimax_h3_image_vae_fp16.safetensors",
         "minimax\\Motion_Repair_V2.safetensors",
-        1.0,
+        1,
         6,
-        1.0,
-        1.0,
+        1,
+        1,
         true,
         "不使用 LoRA",
-        1.0,
+        1,
         "qwen3.5_9b_w4a8_gptq.safetensors"
       ],
       "widgets_values_named": {
@@ -83,17 +95,67 @@
         "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
         "vae_name": "minimax_image\\minimax_h3_image_vae_fp16.safetensors",
         "lora_name": "minimax\\Motion_Repair_V2.safetensors",
-        "lora_strength": 1.0,
+        "lora_strength": 1,
         "steps": 6,
-        "cfg": 1.0,
-        "denoise": 1.0,
+        "cfg": 1,
+        "denoise": 1,
         "enable_pe": true,
         "lora_2_name": "不使用 LoRA",
-        "lora_2_strength": 1.0,
+        "lora_2_strength": 1,
         "pe_clip_name": "qwen3.5_9b_w4a8_gptq.safetensors"
       },
       "color": "#3b3154",
       "bgcolor": "#29233d"
+    },
+    {
+      "id": 3,
+      "type": "ImagesEditQwenImage21Ref2IWorkflow",
+      "pos": [
+        2279.66698159565,
+        581.5832282840823
+      ],
+      "size": [
+        420,
+        300
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "工作流",
+          "type": "IMAGES_EDIT_WORKFLOW",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImagesEditQwenImage21Ref2IWorkflow"
+      },
+      "widgets_values": [
+        "qwen_image_2.1\\qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "qwen_image_2.1\\qwen3vl_8b_w4a8.safetensors",
+        "qwen_image_2.1\\qwen_image_2.1_vae_bf16.safetensors",
+        "不使用 LoRA",
+        1,
+        25,
+        "不使用 LoRA",
+        1
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_2.1\\qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "clip_name": "qwen_image_2.1\\qwen3vl_8b_w4a8.safetensors",
+        "vae_name": "qwen_image_2.1\\qwen_image_2.1_vae_bf16.safetensors",
+        "lora_name": "不使用 LoRA",
+        "lora_strength": 1,
+        "steps": 25,
+        "lora_2_name": "不使用 LoRA",
+        "lora_2_strength": 1
+      },
+      "color": "#31544a",
+      "bgcolor": "#233d36"
     }
   ],
   "links": [
@@ -104,23 +166,34 @@
       1,
       0,
       "IMAGES_EDIT_WORKFLOW"
+    ],
+    [
+      2,
+      3,
+      0,
+      1,
+      1,
+      "IMAGES_EDIT_WORKFLOW"
     ]
   ],
   "groups": [],
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.32770270972573284,
+      "scale": 0.8580000000000003,
       "offset": [
-        396.59903703148944,
-        277.0812741737043
+        -1916.61678688361,
+        10.489159092584865
       ]
     },
-    "frontendVersion": "1.59.6",
+    "frontendVersion": "1.59.15",
     "VHS_latentpreview": false,
     "VHS_latentpreviewrate": 0,
     "VHS_MetadataImage": true,
     "VHS_KeepIntermediate": true
+  },
+  "extensions": {
+    "seed_widgets": {}
   },
   "version": 0.4,
   "seed_widgets": {}

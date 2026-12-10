@@ -32,7 +32,14 @@
 
 ## 外接工作流
 
-首版不内置外接流程。模块节点预留 `IMAGES_EDIT_WORKFLOW` 输出类型，连接到图像主控台后，前端适配器可通过 `web/images-edit.js` 注册：
+插件随附 MiniMax H3 和 Qwen Image 2.1 两套本地工作流。导入 [双模型示例](examples/imagesedit.json)，或者把工作流节点的 `IMAGES_EDIT_WORKFLOW` 输出连接到图像主控台。在节点上选择已安装的图像模型、文本编码器和 VAE，再打开工作台，在「模型 / 工作流」中选择对应项。两套工作流都由本地 ComfyUI 执行，无需 GPT API Key。
+
+- **MiniMax H3（H3-images）**支持生图，以及文字修改、圈画标注和局部蒙版修图。也可导入 [MiniMax H3 单模型示例](examples/修图_MiniMaxH3_已打包.json)。
+- **Qwen Image 2.1** 支持生图、文字修改和局部蒙版修图，可添加最多 9 张额外参考图。
+
+### 接入其他工作流
+
+其他模块节点可提供 `IMAGES_EDIT_WORKFLOW` 输出类型，并通过 `web/images-edit.js` 注册前端适配器。
 
 ```js
 registerImageWorkflow("YourNodeType", {

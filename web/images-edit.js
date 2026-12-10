@@ -1,6 +1,7 @@
 import { app } from "../../scripts/app.js";
 import { imageWorkflows as workflows, registerImageWorkflow } from "./workflow-registry.js";
 import "./minimax-h3-image.js";
+import "./qwen-image-21-ref2i.js";
 import { api } from "../../scripts/api.js";
 import { adjustmentEditor, applyRegionResult, expandEditor, prepareEdit, regionEditor } from "./edit-tools.js";
 import { deleteProject, listProjects, readProject, writeProject } from "./projects.js";
@@ -545,7 +546,7 @@ async function openWorkbench(node) {
     const prompts = { generate: "", edit: "" };
     const selectedModels = { generate: "", edit: "" };
     const selectedWorkflows = { generate: "", edit: "" };
-    let generateSize = "";
+    const generateSizesByWorkflow = new Map();
     let imageModels = [], modelRequest = 0, loadingModels = false, modelError = "";
     let mode = "generate", selected, comparing = false, split = 50, busy = false;
     let projectId, projectName = "", savedSignature, projectBusy = false;
@@ -733,7 +734,8 @@ async function openWorkbench(node) {
         if (!$("model").value && models.length) {
             $("model").value = (models.find(item => /^gpt-(?:4o-)?image(?:$|[-_.])/i.test(item.model ?? "")) ?? models[0]).id;
         }
-        const sizes = generating && currentChoice()?.provider.generateSizes;
+        const sizeProvider = generating && currentChoice()?.provider;
+        const sizes = sizeProvider?.generateSizes;
         if (sizes) {
             const picker = $("workflow-size");
             picker.replaceChildren(...sizes.map(([label, presets]) => {
@@ -742,11 +744,14 @@ async function openWorkbench(node) {
                 for (const [ratio, size] of presets) group.append(new Option(`${ratio} · ${size.replace("x", "×")}`, size));
                 return group;
             }));
-            if (generateSize) {
-                picker.value = generateSize;
-                if (!picker.value) {
-                    picker.add(new Option(`项目原尺寸 · ${generateSize.replace("x", "×")}`, generateSize));
-                    picker.value = generateSize;
+            const savedSize = generateSizesByWorkflow.get(workflow)
+                ?? (sizeProvider.presetSizesOnly ? undefined : generateSizesByWorkflow.get(""));
+            if (savedSize) {
+                if (Array.from(picker.options).some(option => option.value === savedSize)) {
+                    picker.value = savedSize;
+                } else if (!sizeProvider.presetSizesOnly) {
+                    picker.add(new Option(`项目原尺寸 · ${savedSize.replace("x", "×")}`, savedSize));
+                    picker.value = savedSize;
                 }
             }
         }
@@ -1335,7 +1340,7 @@ async function openWorkbench(node) {
         renderModels();
     };
     $("model").onchange = () => { selectedModels[mode] = $("model").value; renderControls(); };
-    $("workflow-size").onchange = () => { generateSize = $("workflow-size").value; };
+    $("workflow-size").onchange = () => { generateSizesByWorkflow.set(selectedWorkflows.generate, $("workflow-size").value); };
     $("edit-tool").onchange = renderControls;
     $("draw-region").onclick = () => {
         const source = selected, tool = $("edit-tool").value;
@@ -1388,7 +1393,8 @@ async function openWorkbench(node) {
     function projectState() {
         return {
             mode, prompts: { ...prompts, [mode]: $("prompt").value }, models: { ...selectedModels },
-            generateWorkflow: selectedWorkflows.generate, editWorkflow: selectedWorkflows.edit, generateSize,
+            generateWorkflow: selectedWorkflows.generate, editWorkflow: selectedWorkflows.edit,
+            generateSizes: Object.fromEntries(generateSizesByWorkflow),
             size: $("size").value, quality: $("quality").value, idPhoto: idPhoto.state(), selected: images.indexOf(selected),
         };
     }
@@ -1427,9 +1433,14 @@ async function openWorkbench(node) {
         $("quality").value = state?.quality ?? "auto";
         selectedWorkflows.generate = state?.generateWorkflow ?? "";
         selectedWorkflows.edit = state?.editWorkflow ?? legacyEditWorkflow;
-        const [width, height] = state?.generateSize?.split("x").map(Number)
-            ?? [Number(state?.generateWidth), Number(state?.generateHeight)];
-        generateSize = [width, height].every(side => side >= 32 && side <= 16384 && side % 32 === 0) ? `${width}x${height}` : "";
+        const legacySize = state?.generateSize ?? `${state?.generateWidth}x${state?.generateHeight}`;
+        generateSizesByWorkflow.clear();
+        for (const [workflow, size] of Object.entries(state?.generateSizes ?? { [selectedWorkflows.generate]: legacySize })) {
+            const [width, height] = String(size).split("x").map(Number);
+            if ([width, height].every(side => side >= 32 && side <= 16384 && side % 32 === 0)) {
+                generateSizesByWorkflow.set(workflow, `${width}x${height}`);
+            }
+        }
         for (const { blob, name, label, source } of project?.images ?? []) {
             appendImage(blob, name, label, images[source] ?? null);
         }

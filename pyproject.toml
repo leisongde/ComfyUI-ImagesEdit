@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-imagesedit"
-version = "1.0.0"
+version = "1.0.1"
 description = "A ComfyUI image workbench for AI generation, retouching, background removal, and local image editing."
 readme = "README.md"
 requires-python = ">=3.10"
